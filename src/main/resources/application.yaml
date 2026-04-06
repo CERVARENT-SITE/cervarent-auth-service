@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: cervarent-auth-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cervarent_auth_db
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+jwt:
+  secret: ${JWT_SECRET:VGhpc0lzQVN1cGVyU2VjcmV0S2V5VGhhdE5lZWRzVG9CZU1vcmVMb25nIQ==}
+  expiration-ms: 86400000
+
+cors:
+  allowed-origins: http://localhost:3000
